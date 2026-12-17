@@ -434,6 +434,16 @@ pic('santa', 'Santa', 3, ['Draw the fluffy hat brim', 'Draw the floppy hat', 'Dr
 CAT = 'newyear';
 const PURPLE = '#8447b8', TEAL = '#22b3b0';
 
+pic('year', 'Happy 2027', 1, ['Draw the first 2', 'Draw the 0', 'Draw the second 2', 'Draw the 7', 'Add three stars', 'Tap the confetti'], s => {
+  const two = 'M0 0L110 0L110 130L40 130L40 180L110 180L110 220L0 220L0 90L70 90L70 40L0 40Z', y = 210;
+  s(1, T(two, { x: 40, y }), RED);
+  s(2, T(R(0, 0, 110, 220, 14), { x: 175, y }), GOLD); s(2, T(R(40, 40, 30, 140, 6), { x: 175, y }), WHITE);
+  s(3, T(two, { x: 310, y }), BLUE);
+  s(4, T('M0 0L110 0L110 50L62 220L20 220L66 40L0 40Z', { x: 445, y }), GREEN);
+  s(5, STAR(120, 110, 46, 20), GOLD); s(5, STAR(300, 86, 58, 25), GOLD); s(5, STAR(480, 110, 46, 20), GOLD);
+  [[60, 500], [150, 540], [240, 490], [330, 545], [420, 495], [520, 535], [210, 160], [395, 165]].forEach(([x, y]) => s(6, C(x, y, 9), 0, { dot: 1 }));
+});
+
 pic('hat', 'Party hat', 1, ['Draw the pom-pom', 'Draw the tall cone', 'Add the fluffy brim', 'Add two stripes', 'Add three spots'], s => {
   const cone = 'M300 80L452 470L148 470Z';
   s(2, cone, RED);
@@ -511,6 +521,15 @@ pic('ball', 'Midnight ball', 2, ['Draw the big ball', 'Draw the lines going arou
   s(2, 'M150 210L450 210', 0, { open: 1 }); s(2, 'M170 135Q300 165 430 135', 0, { open: 1 }); s(2, 'M170 285Q300 255 430 285', 0, { open: 1 });
   s(3, 'M300 60Q200 210 300 360', 0, { open: 1 }); s(3, 'M300 60Q400 210 300 360', 0, { open: 1 }); s(3, 'M300 60Q60 210 300 360', 0, { open: 1 }); s(3, 'M300 60Q540 210 300 360', 0, { open: 1 });
   s(6, STAR(84, 92, 44, 14, 4), GOLD); s(6, STAR(516, 96, 38, 12, 4), GOLD); s(6, STAR(506, 404, 34, 11, 4), GOLD); s(6, STAR(92, 410, 34, 11, 4), GOLD);
+});
+
+pic('puzzle', 'Puzzle piece', 2, ['Draw the puzzle piece, bumps and all', 'Tap the eyes, then draw a smile', 'Add four sparkles', 'Tap the confetti'], s => {
+  const at = { x: -45, y: 28 };
+  s(1, T('M170 190L272 190L272 176A44 44 0 1 1 328 176L328 190L430 190L430 292L444 292A44 44 0 1 1 444 348L430 348L430 450L328 450L328 436A44 44 0 1 0 272 436L272 450L170 450L170 348L184 348A44 44 0 1 0 184 292L170 292Z', at), BLUE);
+  s(2, T(C(308, 250, 12), at), 0, { dot: 1 }); s(2, T(C(372, 250, 12), at), 0, { dot: 1 });
+  s(2, T('M302 284Q340 318 378 284', at), 0, { open: 1 });
+  s(3, STAR(84, 120, 44, 14, 4), GOLD); s(3, STAR(516, 130, 38, 12, 4), GOLD); s(3, STAR(86, 506, 36, 12, 4), GOLD); s(3, STAR(500, 520, 44, 14, 4), GOLD);
+  [[200, 70], [400, 60], [40, 300], [550, 330], [300, 550], [180, 540]].forEach(([x, y]) => s(4, C(x, y, 9), 0, { dot: 1 }));
 });
 
 pic('rocket', 'Firework rocket', 2, ['Draw the rocket body', 'Add the pointy nose', 'Draw a round window', 'Add two fins', 'Add a stripe', 'Draw the stick', 'Draw the flame', 'Add three stars'], s => {
