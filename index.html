@@ -987,7 +987,8 @@ const lineDone = i => {
   lines.forEach((q, k) => { if (q.step === tr.step && !tr.done[k]) { tr.done[k] = 1; tr.cov[k].fill(1); strokeOn(X.ink, q.closed ? [...q.pts, q.pts[0]] : q.pts, PEN[set.size], inkCol()) } });
   stepDone();
 };
-const enough = (l, part) => { const n = l.pts.length; return n - Math.max(n * (1 - part), Math.min(6, n * .32)) };
+const enough = (l, part) => { const n = l.pts.length; if (l.closed && n < 48 && set.help) part = Math.min(part, .55);   // small loops are fiddly: with help on, most of the way round counts
+  return n - Math.max(n * (1 - part), Math.min(6, n * .32)) };
 const nextStep = () => { let s = 0; while (s < P.steps.length && lines.every((l, k) => l.step !== s || tr.done[k])) s++; return s };
 const CHEER = ['Nice line!', 'You got it!', 'Looking good!', 'Great drawing!', 'Keep going!'];
 const stepDone = () => {
