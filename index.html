@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Jolly Pencil</title>
-<meta name="description" content="A free Christmas tracing, drawing and coloring app. Trace dotted lines step by step, then color the picture in.">
+<meta name="description" content="A free tracing, drawing and coloring app with Christmas and New Year pictures. Trace dotted lines step by step, then color the picture in.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -42,6 +42,7 @@ svg{display:block}[hidden]{display:none!important}
 .demo{width:clamp(140px,24vw,250px);transform:rotate(3deg);background:var(--snow);border-radius:4px;box-shadow:0 10px 0 #0002}
 .line{max-width:1240px;margin:auto;padding:18px max(3vw,10px) 0}
 .line h2{font-size:28px;padding-left:8px}
+#cats{max-width:420px;margin-left:6px}#cats button{font-size:19px;min-height:48px}
 .cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .two{display:grid;grid-template-columns:1fr 1fr}
 .two .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -71,6 +72,7 @@ svg{display:block}[hidden]{display:none!important}
     </div>
     <div class="demo" id="demo" aria-hidden="true"></div>
   </header>
+  <div class="line"><div class="seg" id="cats" role="group" aria-label="Picture sets"><button data-cat="xmas">Christmas</button><button data-cat="newyear">New Year</button></div></div>
   <section class="line"><h2>Easy</h2><div class="cards" id="l1"></div></section>
   <div class="line two">
     <section><h2>Medium</h2><div class="cards" id="l2"></div></section>
@@ -251,10 +253,11 @@ const RED = '#d8322f', GREEN = '#2f9e55', DEEP = '#1f7a45', GOLD = '#f7c33c', SK
   BROWN = '#a86a3d', TAN = '#e3b98a', BLACK = '#3a3a44', PINK = '#ff9fb0', ICE = '#dff1fb', BLUE = '#3f8fd6', ORANGE = '#f58a2c';
 
 const PICS = [];
+let CAT = 'xmas';
 const pic = (id, name, level, steps, build) => {
   const shapes = [];
   build((step, d, fill, o = {}) => shapes.push({ step: step - 1, d, fill, ...o }));
-  PICS.push({ id, name, level, steps, shapes });
+  PICS.push({ id, name, level, steps, shapes, cat: CAT });
 };
 
 pic('cane', 'Candy cane', 1, ['Draw a bow', 'Draw the curvy cane', 'Add the stripes on the hook', 'Add the stripes going down'], s => {
@@ -427,6 +430,145 @@ pic('santa', 'Santa', 3, ['Draw the fluffy hat brim', 'Draw the floppy hat', 'Dr
   s(1, R(188, 112, 224, 50, 25), WHITE);
 });
 
+/* ---------- New Year ---------- */
+CAT = 'newyear';
+const PURPLE = '#8447b8', TEAL = '#22b3b0';
+
+pic('hat', 'Party hat', 1, ['Draw the pom-pom', 'Draw the tall cone', 'Add the fluffy brim', 'Add two stripes', 'Add three spots'], s => {
+  const cone = 'M300 80L452 470L148 470Z';
+  s(2, cone, RED);
+  s(4, 'M120 300L480 220L480 280L120 360Z', GOLD, { clip: cone }); s(4, 'M120 190L480 110L480 150L120 230Z', GOLD, { clip: cone });
+  s(5, C(300, 226, 17), BLUE); s(5, C(250, 392, 18), BLUE); s(5, C(352, 386, 18), BLUE);
+  s(3, R(120, 440, 360, 64, 32), WHITE);
+  s(1, FLUFF([[300, 22], [338, 40], [346, 80], [318, 110], [282, 110], [254, 80], [262, 40]]), WHITE);
+});
+
+pic('balloons', 'Balloon bunch', 1, ['Draw the middle balloon', 'Draw the left balloon', 'Draw the right balloon', 'Tie the knots', 'Add the strings', 'Give them a shine'], s => {
+  const str = 'M160 370Q250 450 300 572', knot = 'M160 346L146 372L174 372Z', shine = 'M112 232Q116 196 140 178';
+  s(5, 'M300 340Q322 450 300 572', 0, { open: 1 }); s(5, str, 0, { open: 1 }); s(5, FLIP(str), 0, { open: 1 });
+  s(4, knot, BLUE); s(4, FLIP(knot), GOLD);
+  s(2, E(160, 250, 80, 98), BLUE); s(3, E(440, 250, 80, 98), GOLD);
+  s(4, 'M300 314L285 340L315 340Z', RED);
+  s(1, E(300, 200, 96, 116), RED);
+  s(6, shine, 0, { open: 1 }); s(6, 'M244 180Q248 138 276 116', 0, { open: 1 }); s(6, T(shine, { x: 280 }), 0, { open: 1 });
+});
+
+pic('clock', 'Midnight clock', 1, ['Draw the big round clock', 'Draw the inside circle', 'Add two bells', 'Add the handle and the feet', 'Tap the clock dots', 'Draw the hands'], s => {
+  const foot = T(R(-18, -44, 36, 88, 16), { x: 172, y: 512, r: 32 });
+  s(4, 'M196 66Q300 6 404 66', 0, { open: 1 });
+  s(4, foot, RED); s(4, FLIP(foot), RED);
+  s(3, C(190, 124, 58), GOLD); s(3, C(410, 124, 58), GOLD);
+  s(1, C(300, 320, 200), RED);
+  s(2, C(300, 320, 160), WHITE);
+  [[300, 190], [430, 320], [300, 450], [170, 320]].forEach(([x, y]) => s(5, C(x, y, 10), 0, { dot: 1 }));
+  s(5, C(300, 320, 13), 0, { dot: 1 });
+  s(6, 'M300 320L296 236', 0, { open: 1 }); s(6, 'M300 320L238 212', 0, { open: 1 });
+});
+
+pic('star', 'Shooting star', 1, ['Draw the big star', 'Draw the first tail', 'Draw two more tails', 'Tap the eyes, then draw a smile', 'Add little sparkles'], s => {
+  s(3, 'M300 262C210 290 120 350 36 452L78 492C148 402 226 344 326 304Z', BLUE);
+  s(3, 'M376 334C324 402 276 482 236 580L298 580C326 502 374 424 426 354Z', PINK);
+  s(2, 'M336 300C254 360 174 442 92 560L154 572C224 462 294 392 384 334Z', RED);
+  s(1, STAR(370, 236, 176, 76), GOLD);
+  s(4, C(336, 228, 11), 0, { dot: 1 }); s(4, C(404, 228, 11), 0, { dot: 1 });
+  s(4, 'M334 262Q370 298 406 262', 0, { open: 1 });
+  s(5, STAR(108, 130, 40, 13, 4), GOLD); s(5, STAR(506, 486, 36, 12, 4), GOLD); s(5, STAR(70, 300, 26, 9, 4), GOLD);
+});
+
+pic('cupcake', 'Party cupcake', 1, ['Draw the cupcake wrapper', 'Add lines on the wrapper', 'Pile on the frosting', 'Add the candle', 'Light the flame', 'Tap on the sprinkles'], s => {
+  s(1, 'M170 360L430 360L396 540Q300 562 204 540Z', BLUE);
+  s(2, 'M236 372L250 546', 0, { open: 1 }); s(2, 'M300 372L300 552', 0, { open: 1 }); s(2, 'M364 372L350 546', 0, { open: 1 });
+  s(4, R(285, 76, 30, 120, 6), GOLD);
+  s(5, 'M300 14C276 48 284 80 300 80C316 80 324 48 300 14Z', ORANGE);
+  s(3, R(140, 300, 320, 84, 42), PINK); s(3, R(182, 234, 236, 82, 41), PINK); s(3, R(228, 172, 144, 78, 39), PINK);
+  [[196, 346], [262, 332], [334, 350], [404, 338], [236, 276], [318, 286], [376, 268], [290, 214]].forEach(([x, y]) => s(6, C(x, y, 8), 0, { dot: 1 }));
+});
+
+pic('popper', 'Party popper', 1, ['Draw the cone', 'Draw the open top', 'Add two stripes', 'Draw the curly streamers', 'Add two stars', 'Add confetti'], s => {
+  const cone = 'M110 532L250 250L400 400Z';
+  s(1, cone, RED);
+  s(3, 'M73 289L349 577L375 552L99 264Z', GOLD, { clip: cone }); s(3, 'M15 345L291 633L317 608L41 320Z', GOLD, { clip: cone });
+  s(2, T(E(0, 0, 108, 36), { x: 325, y: 325, r: 45 }), BLUE);
+  s(4, 'M340 290Q326 226 376 198Q428 170 408 108', 0, { open: 1 }); s(4, 'M384 330Q452 324 470 272Q488 222 552 234', 0, { open: 1 });
+  s(5, STAR(486, 118, 40, 17), GOLD); s(5, STAR(286, 138, 34, 14), GOLD);
+  s(6, C(520, 336, 18), PINK); s(6, C(398, 52, 16), GREEN); s(6, T(R(-16, -16, 32, 32), { x: 540, y: 448, r: 20 }), BLUE); s(6, T(R(-15, -15, 30, 30), { x: 196, y: 196, r: -18 }), GREEN);
+});
+
+pic('fireworks', 'Firework show', 2, ['Draw the tall buildings', 'Add the shorter buildings', 'Add the windows', 'Draw a big firework', 'Draw another firework', 'Add a little one', 'Tap the sparkles'], s => {
+  s(4, STAR(170, 168, 122, 48, 8), RED); s(4, C(170, 168, 22), WHITE);
+  s(5, STAR(440, 132, 100, 40, 8), GOLD); s(5, C(440, 132, 18), WHITE);
+  s(6, STAR(312, 268, 50, 19, 6), PINK);
+  s(1, R(150, 330, 110, 250, 4), PURPLE); s(1, R(380, 300, 100, 280, 4), TEAL);
+  s(2, R(40, 430, 130, 150, 4), BLUE); s(2, R(250, 410, 140, 170, 4), RED); s(2, R(470, 440, 100, 140, 4), GREEN);
+  [[178, 356, 26], [220, 356, 26], [404, 330, 26], [444, 330, 26], [276, 442, 30], [336, 442, 30], [66, 462, 28], [116, 462, 28], [506, 472, 28]].forEach(([x, y, w]) => s(3, R(x, y, w, w), GOLD));
+  [[300, 96], [56, 300], [552, 262], [66, 56], [540, 40]].forEach(([x, y]) => s(7, C(x, y, 8), 0, { dot: 1 }));
+});
+
+pic('ball', 'Midnight ball', 2, ['Draw the big ball', 'Draw the lines going around', 'Draw the lines going down', 'Add the cap and the pole', 'Draw the stand', 'Add sparkles'], s => {
+  s(4, R(282, 350, 36, 160), BLACK); s(4, R(268, 36, 64, 36, 8), GOLD);
+  s(5, R(170, 500, 260, 64, 12), RED);
+  s(1, C(300, 210, 150), ICE);
+  s(2, 'M150 210L450 210', 0, { open: 1 }); s(2, 'M170 135Q300 165 430 135', 0, { open: 1 }); s(2, 'M170 285Q300 255 430 285', 0, { open: 1 });
+  s(3, 'M300 60Q200 210 300 360', 0, { open: 1 }); s(3, 'M300 60Q400 210 300 360', 0, { open: 1 }); s(3, 'M300 60Q60 210 300 360', 0, { open: 1 }); s(3, 'M300 60Q540 210 300 360', 0, { open: 1 });
+  s(6, STAR(84, 92, 44, 14, 4), GOLD); s(6, STAR(516, 96, 38, 12, 4), GOLD); s(6, STAR(506, 404, 34, 11, 4), GOLD); s(6, STAR(92, 410, 34, 11, 4), GOLD);
+});
+
+pic('rocket', 'Firework rocket', 2, ['Draw the rocket body', 'Add the pointy nose', 'Draw a round window', 'Add two fins', 'Add a stripe', 'Draw the stick', 'Draw the flame', 'Add three stars'], s => {
+  const tilt = d => T(T(d, { x: -300, y: -300 }), { x: 300, y: 300, r: 18 });
+  const body = tilt('M300 70C362 136 372 220 372 380L228 380C228 220 238 136 300 70Z'), fin = 'M232 296L150 430L232 404Z';
+  s(6, tilt(R(289, 380, 22, 180, 6)), BROWN);
+  s(4, tilt(fin), BLUE); s(4, tilt(FLIP(fin)), BLUE);
+  s(7, tilt('M244 380C232 440 280 452 300 506C320 452 368 440 356 380Z'), ORANGE);
+  s(1, body, RED);
+  s(2, tilt('M200 40L400 40L400 176L200 176Z'), GOLD, { clip: body });
+  s(5, tilt('M200 326L400 326L400 356L200 356Z'), WHITE, { clip: body });
+  s(3, tilt(C(300, 252, 36)), ICE);
+  s(8, STAR(104, 150, 42, 18), GOLD); s(8, STAR(506, 250, 36, 15), GOLD); s(8, STAR(470, 500, 30, 13), GOLD);
+});
+
+pic('bear', 'Party bear', 3, ['Draw the party hat', 'Draw the big round head', 'Add two ears', 'Draw the muzzle and the nose', 'Tap the eyes, then draw a smile', 'Tie a bow tie', 'Draw the body and the tummy', 'Add two arms', 'Draw a balloon on a string'], s => {
+  const bow = 'M300 398L246 370L246 426Z';
+  s(9, 'M500 226Q486 310 458 366', 0, { open: 1 }); s(9, E(500, 150, 62, 76), RED);
+  s(3, C(190, 168, 52), BROWN); s(3, C(410, 168, 52), BROWN); s(3, C(190, 168, 26), PINK); s(3, C(410, 168, 26), PINK);
+  s(8, T(E(0, 0, 34, 72), { x: 186, y: 468, r: 24 }), BROWN); s(8, T(E(0, 0, 34, 72), { x: 428, y: 418, r: -40 }), BROWN);
+  s(7, 'M300 376C200 376 170 470 180 580L420 580C430 470 400 376 300 376Z', BROWN); s(7, E(300, 506, 72, 62), TAN);
+  s(2, C(300, 270, 130), BROWN);
+  s(4, E(300, 316, 62, 48), TAN); s(4, E(300, 292, 21, 15), BLACK);
+  s(5, C(250, 246, 12), 0, { dot: 1 }); s(5, C(350, 246, 12), 0, { dot: 1 }); s(5, 'M276 324Q300 348 324 324', 0, { open: 1 });
+  s(6, bow, RED); s(6, FLIP(bow), RED); s(6, C(300, 398, 15), RED);
+  s(1, 'M300 34L366 160Q300 180 234 160Z', GOLD); s(1, C(300, 34, 20), WHITE);
+});
+
+pic('puppy', 'Party puppy', 3, ['Draw the party hat', 'Draw the round head', 'Add two floppy ears', 'Draw the eye patch and the snout', 'Tap the eyes, draw the nose and mouth', 'Draw the body and the tail', 'Add the front paws', 'Put on a collar with a tag', 'Tap the confetti'], s => {
+  const ear = 'M204 176C130 166 98 258 130 344C172 354 204 304 208 240Z';
+  s(6, 'M402 506C472 486 502 424 480 380C452 424 432 452 394 462Z', TAN);
+  s(6, 'M300 356C214 356 190 450 190 580L410 580C410 450 386 356 300 356Z', TAN);
+  s(7, E(250, 560, 36, 22), WHITE); s(7, E(350, 560, 36, 22), WHITE);
+  s(8, 'M212 384Q300 432 388 384L392 416Q300 466 208 416Z', RED); s(8, C(300, 448, 17), GOLD);
+  s(2, E(300, 260, 126, 116), TAN);
+  s(4, C(346, 236, 38), BROWN); s(4, E(300, 308, 62, 46), WHITE);
+  s(5, E(300, 286, 22, 15), BLACK); s(5, 'M300 302L300 322', 0, { open: 1 }); s(5, 'M272 322Q300 348 328 322', 0, { open: 1 });
+  s(5, C(254, 236, 12), 0, { dot: 1 }); s(5, C(346, 236, 12), 0, { dot: 1 });
+  s(3, ear, BROWN); s(3, FLIP(ear), BROWN);
+  s(1, T('M0 -124L58 0Q0 20 -58 0Z', { x: 322, y: 158, r: 14 }), BLUE); s(1, T(C(0, -124, 19), { x: 322, y: 158, r: 14 }), GOLD);
+  [[90, 120], [500, 100], [540, 300], [70, 420], [150, 40], [530, 196]].forEach(([x, y]) => s(9, C(x, y, 9), 0, { dot: 1 }));
+});
+
+pic('tower', 'Clock tower', 3, ['Draw the tall tower', 'Put on the pointed roof', 'Add the ledge', 'Draw the clock face', 'Draw the clock hands', 'Add a window and a door', 'Draw the little houses', 'Give the houses roofs and windows', 'Draw the big fireworks', 'Add a small firework and tap the sparkles'], s => {
+  s(9, STAR(104, 150, 84, 32, 8), PINK); s(9, STAR(496, 168, 92, 36, 8), GOLD);
+  s(10, STAR(476, 346, 42, 16, 6), BLUE);
+  s(7, R(86, 440, 136, 140), BLUE); s(7, R(378, 462, 136, 118), GREEN);
+  s(8, 'M72 442L154 376L236 442Z', RED); s(8, 'M364 464L446 404L528 464Z', RED);
+  s(8, R(124, 484, 32, 32), GOLD); s(8, R(440, 500, 32, 32), GOLD);
+  s(1, R(220, 236, 160, 344), TAN);
+  s(2, 'M300 56L404 232L196 232Z', RED);
+  s(3, R(196, 222, 208, 28, 8), GOLD);
+  s(4, C(300, 330, 60), WHITE);
+  s(5, 'M300 330L300 284', 0, { open: 1 }); s(5, 'M300 330L282 300', 0, { open: 1 });
+  s(6, 'M272 476L272 440A28 28 0 0 1 328 440L328 476Z', ICE); s(6, 'M266 580L266 536A34 34 0 0 1 334 536L334 580Z', BROWN);
+  [[566, 330], [60, 300], [556, 40], [220, 60]].forEach(([x, y]) => s(10, C(x, y, 8), 0, { dot: 1 }));
+});
+
 
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
 const BULBS = ['#ff5a4f', '#ffd24a', '#46d17c', '#56b7ff', '#ff8fd0'];
@@ -458,7 +600,7 @@ const kv = async (op, ...a) => {
   if (op === 'getAllKeys') return [...new Set([...(v || []), ...mem.keys()])];
 };
 const raw = b => b.arrayBuffer(), png = x => new Blob([x], { type: 'image/png' });   // plain bytes: Safari can refuse to store picture files
-const set = Object.assign({ help: 2, sound: true, stay: true, neat: false, mirror: 0, size: 1, tool: { draw: 'pencil', color: 'bucket' }, col: { draw: 0, color: 4 } }, store.get('set', {}));
+const set = Object.assign({ help: 2, sound: true, stay: true, neat: false, mirror: 0, size: 1, cat: 'xmas', tool: { draw: 'pencil', color: 'bucket' }, col: { draw: 0, color: 4 } }, store.get('set', {}));
 const keep = () => store.set('set', set);
 let stars = store.get('stars', []);
 
@@ -957,6 +1099,7 @@ document.addEventListener('click', async e => {
   else if (d.tool) { set.tool[phase] = d.tool; keep(); panel() }
   else if (d.size) { set.size = +d.size; keep(); panel() }
   else if (d.help) { set.help = +d.help; keep(); panel() }
+  else if (d.cat) { set.cat = d.cat; keep(); cards() }
   else if (d.mirror) { set.mirror = +d.mirror; keep(); refresh() }
   else if (d.col) { set.col[phase] = +d.col; if (set.tool[phase] === 'eraser') { set.tool[phase] = phase === 'draw' ? 'pencil' : 'crayon'; panel() } keep(); $$('.cr').forEach((c, i) => c.setAttribute('aria-pressed', i === +d.col)) }
   else if (d.save) { const a = await kv('get', d.save); try { await saver(png(a.blob), a.name.toLowerCase().replace(/ /g, '-') + '.png') } catch (x) { if (x?.code !== 'declined') toast('This picture can’t be saved from here') } }
@@ -970,12 +1113,13 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && st 
 
 /* ---- First screen ---- */
 const cards = () => [1, 2, 3].forEach(v => {
-  $('#l' + v).innerHTML = PICS.filter(p => p.level === v).map((p, i) => `<button class="card" data-go="${p.id}" style="--r:${[-1.8, 1.4, -.8, 2, -1.2, 1][(i + v) % 6]}deg"><svg class="wire" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 34 100 2"/></svg><i style="--c:${BULBS[(i + v) % 5]}"></i><span class="peg"></span><span class="sheet"><svg viewBox="0 0 600 600" aria-hidden="true">${art(p)}</svg></span>${stars.includes(p.id) ? `<b><svg viewBox="0 0 40 40" role="img" aria-label="Traced"><path d="${STAR(20, 21, 18, 8)}" fill="#f7c33c" stroke="#22302b" stroke-width="2.500" stroke-linejoin="round"/></svg></b>` : ''}${p.name}</button>`).join('');
+  $$('#cats button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === set.cat));
+  $('#l' + v).innerHTML = PICS.filter(p => p.level === v && p.cat === set.cat).map((p, i) => `<button class="card" data-go="${p.id}" style="--r:${[-1.8, 1.4, -.8, 2, -1.2, 1][(i + v) % 6]}deg"><svg class="wire" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 34 100 2"/></svg><i style="--c:${BULBS[(i + v) % 5]}"></i><span class="peg"></span><span class="sheet"><svg viewBox="0 0 600 600" aria-hidden="true">${art(p)}</svg></span>${stars.includes(p.id) ? `<b><svg viewBox="0 0 40 40" role="img" aria-label="Traced"><path d="${STAR(20, 21, 18, 8)}" fill="#f7c33c" stroke="#22302b" stroke-width="2.500" stroke-linejoin="round"/></svg></b>` : ''}${p.name}</button>`).join('');
 });
 const route = () => {
   const h = location.hash.slice(1); turn++; if (st && view === 'studio') saveNow(); stopShow();
   if (h === 'fridge') return fridge(); if (h === 'blank') return open(null, 'free');
-  const p = PICS.find(q => q.id === h); if (p) return open(p, 'trace');
+  const p = PICS.find(q => q.id === h); if (p) { if (set.cat !== p.cat) { set.cat = p.cat; keep() } return open(p, 'trace') }
   cards(); show_('home');
 };
 { // knitted band: each square of the pattern is one stitch

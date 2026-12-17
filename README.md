@@ -1,10 +1,10 @@
 # Jolly Pencil
 
-A free Christmas tracing, drawing and coloring app that runs in a web browser. No accounts, no ads, nothing to install.
+A free tracing, drawing and coloring app with Christmas and New Year pictures that runs in a web browser. No accounts, no ads, nothing to install.
 
 **Play:** https://xustevexu.github.io/jolly-pencil/
 
-- Trace 12 pictures step by step, with a helping hand you can turn up or down
+- Trace 24 pictures (Christmas and New Year) step by step, with a helping hand you can turn up or down
 - Copy a picture onto blank paper, or draw freely with a mirror and a snowflake maker
 - Color with fill, crayon, marker and glitter
 - Works offline after the first visit
