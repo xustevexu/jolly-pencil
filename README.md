@@ -4,7 +4,7 @@ A free tracing, drawing and coloring app with Christmas and New Year pictures th
 
 **Play:** https://xustevexu.github.io/jolly-pencil/
 
-- Trace 26 pictures (Christmas and New Year) step by step, with a helping hand you can turn up or down
+- Trace 32 pictures (Christmas and New Year) step by step, with a helping hand you can turn up or down
 - Copy a picture onto blank paper, or draw freely with a mirror and a snowflake maker
 - Color with fill, crayon, marker and glitter
 - Works offline after the first visit

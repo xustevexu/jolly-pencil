@@ -78,6 +78,7 @@ svg{display:block}[hidden]{display:none!important}
     <section><h2>Medium</h2><div class="cards" id="l2"></div></section>
     <section><h2>Tricky</h2><div class="cards" id="l3"></div></section>
   </div>
+  <section class="line"><h2>Super tricky</h2><div class="cards" id="l4"></div></section>
   <p class="foot">Drawings stay on this device. A gold star means you have traced that picture all the way.</p>
 </main>
 
@@ -430,6 +431,67 @@ pic('santa', 'Santa', 3, ['Draw the fluffy hat brim', 'Draw the floppy hat', 'Dr
   s(1, R(188, 112, 224, 50, 25), WHITE);
 });
 
+/* ---------- Super tricky ---------- */
+const HEART = 'M0 -8C-14 -30 -38 -16 -26 4L0 28L26 4C38 -16 14 -30 0 -8Z';
+
+pic('house', 'Gingerbread house', 4, ['Draw the house walls', 'Draw the big roof', 'Add wavy icing under the roof', 'Draw the chimney with snow on top', 'Add a puff of smoke', 'Draw the door, then tap the knob', 'Draw two round windows', 'Add the window bars', 'Put a heart over the door', 'Draw icing lines on the roof', 'Line up four gumdrops', 'Plant two lollipops', 'Draw the snowy ground', 'Tap the falling snow'], s => {
+  s(13, 'M30 540Q150 500 300 522Q450 544 570 520Q592 560 560 582L40 582Q8 560 30 540Z', WHITE);
+  s(5, FLUFF([[408, 44], [438, 26], [470, 42], [466, 72], [434, 82], [404, 68]]), WHITE);
+  s(4, R(380, 110, 52, 110), RED); s(4, R(368, 94, 76, 28, 14), WHITE);
+  s(12, 'M80 548L80 446', 0, { open: 1 }); s(12, 'M520 548L520 456', 0, { open: 1 });
+  s(1, R(150, 290, 300, 240), BROWN);
+  s(2, 'M300 90L500 300L100 300Z', TAN);
+  s(10, 'M232 204Q266 234 300 204Q334 234 368 204', 0, { open: 1 }); s(10, 'M262 152Q300 182 338 152', 0, { open: 1 });
+  s(3, 'M92 296Q120 332 150 300Q180 332 210 300Q240 332 270 300Q300 332 330 300Q360 332 390 300Q420 332 450 300Q480 332 508 296L500 268L100 268Z', WHITE);
+  s(7, C(205, 400, 34), ICE); s(7, C(395, 400, 34), ICE);
+  [205, 395].forEach(x => { s(8, `M${x} 366L${x} 434`, 0, { open: 1 }); s(8, `M${x - 34} 400L${x + 34} 400`, 0, { open: 1 }) });
+  s(6, 'M262 530L262 440A38 38 0 0 1 338 440L338 530Z', RED); s(6, C(322, 486, 8), 0, { dot: 1 });
+  s(9, T(HEART, { x: 300, y: 356 }), PINK);
+  [[176, GREEN], [228, GOLD], [372, BLUE], [424, PINK]].forEach(([x, c]) => s(11, `M${x - 22} 530A22 22 0 0 1 ${x + 22} 530Z`, c));
+  s(12, C(80, 410, 38), RED); s(12, 'M80 410Q100 392 80 386Q56 392 62 416Q72 438 98 428', 0, { open: 1 });
+  s(12, C(520, 420, 38), GREEN); s(12, 'M520 420Q540 402 520 396Q496 402 502 426Q512 448 538 438', 0, { open: 1 });
+  [[60, 80], [150, 150], [240, 50], [540, 130], [560, 280], [40, 260], [330, 40]].forEach(([x, y]) => s(14, C(x, y, 8), 0, { dot: 1 }));
+});
+
+pic('train', 'Christmas train', 4, ['Draw the round boiler of the engine', 'Draw the tall cab and its roof', 'Add the cab window', 'Draw the smokestack and the dome', 'Puff out three smoke clouds', 'Draw the big wheel', 'Draw two small wheels', 'Add the lamp and the cowcatcher', 'Hang a wreath on the engine', 'Draw the wagon and hook it on', 'Give the wagon wheels', 'Load two presents', 'Lay the track', 'Tap the falling snow'], s => {
+  s(13, R(20, 524, 560, 18, 9), BROWN);
+  s(5, FLUFF([[448, 226], [482, 210], [514, 232], [506, 260], [470, 268], [444, 252]]), WHITE); s(5, FLUFF([[378, 150], [406, 134], [434, 150], [430, 176], [402, 184], [376, 170]]), WHITE); s(5, C(330, 96, 22), WHITE);
+  s(4, 'M440 366L440 304L424 280L496 280L480 304L480 366Z', BLACK); s(4, R(376, 334, 44, 40, 16), GOLD);
+  s(12, R(70, 346, 52, 60), RED); s(12, 'M96 348L96 398', 0, { open: 1 });
+  s(12, R(130, 326, 62, 80), GOLD); s(12, 'M160 326C140 300 122 318 140 326Z', GREEN); s(12, 'M160 326C180 300 198 318 180 326Z', GREEN);
+  s(10, R(46, 400, 168, 84, 10), BLUE); s(10, 'M214 462L252 462', 0, { open: 1 });
+  s(1, R(330, 360, 184, 112, 22), RED);
+  s(2, R(250, 284, 112, 190, 10), GREEN); s(2, R(232, 262, 148, 30, 12), BLACK);
+  s(3, R(276, 314, 60, 60, 8), ICE);
+  s(9, C(434, 414, 30), GREEN); s(9, C(434, 414, 12), WHITE);
+  s(8, C(528, 402, 20), GOLD); s(8, 'M508 472L566 516L508 516Z', GOLD);
+  s(6, C(304, 492, 44), GOLD); s(6, C(304, 492, 15), RED);
+  [[410, 504], [484, 504]].forEach(([x, y]) => { s(7, C(x, y, 32), GOLD); s(7, C(x, y, 11), RED) });
+  [[92, 504], [170, 504]].forEach(([x, y]) => { s(11, C(x, y, 30), GOLD); s(11, C(x, y, 10), RED) });
+  [[60, 80], [150, 180], [220, 70], [540, 110], [560, 300], [40, 280], [250, 200]].forEach(([x, y]) => s(14, C(x, y, 8), 0, { dot: 1 }));
+});
+
+pic('nutcracker', 'Nutcracker', 4, ['Draw the tall hat', 'Add the hat band and a star', 'Draw the square head', 'Add fluffy hair on both sides', 'Tap the eyes, then draw the eyebrows', 'Draw the mustache and the teeth', 'Draw the pointy beard', 'Draw the jacket', 'Add the shoulder pads', 'Draw the arms and the hands', 'Put on the belt and buckle', 'Add buttons and braid', 'Draw the legs', 'Draw the boots and the stand'], s => {
+  const boot = 'M228 520L292 520L292 572L204 572Q204 540 228 540Z', arm = R(182, 236, 46, 152, 16), pad = R(194, 214, 64, 28, 10), hair = R(224, 150, 30, 84, 12);
+  s(14, R(170, 566, 260, 24, 8), GREEN);
+  s(13, R(236, 400, 54, 130, 6), WHITE); s(13, R(310, 400, 54, 130, 6), WHITE);
+  s(14, boot, BLACK); s(14, FLIP(boot), BLACK);
+  s(10, C(205, 398, 23), SKIN); s(10, C(395, 398, 23), SKIN);
+  s(10, arm, RED); s(10, FLIP(arm), RED);
+  s(8, 'M228 226L372 226L386 400L214 400Z', RED);
+  s(12, 'M262 302L338 302', 0, { open: 1 }); s(12, 'M266 342L334 342', 0, { open: 1 }); s(12, C(300, 302, 9), 0, { dot: 1 }); s(12, C(300, 342, 9), 0, { dot: 1 });
+  s(11, R(210, 374, 180, 32, 6), BLACK); s(11, R(280, 368, 40, 44, 6), GOLD);
+  s(9, pad, GOLD); s(9, FLIP(pad), GOLD);
+  s(4, hair, WHITE); s(4, FLIP(hair), WHITE);
+  s(3, R(246, 130, 108, 96, 16), SKIN);
+  s(6, R(274, 198, 52, 24, 4), WHITE); s(6, 'M300 200L300 220', 0, { open: 1 });
+  s(7, 'M258 220L342 220L328 266Q300 284 272 266Z', WHITE);
+  s(6, 'M300 190C282 176 262 184 254 202C276 206 292 202 300 194C308 202 324 206 346 202C338 184 318 176 300 190Z', BROWN);
+  s(5, C(278, 168, 8), 0, { dot: 1 }); s(5, C(322, 168, 8), 0, { dot: 1 }); s(5, 'M260 152L292 146', 0, { open: 1 }); s(5, 'M340 152L308 146', 0, { open: 1 });
+  s(1, R(240, 36, 120, 98, 10), BLACK);
+  s(2, R(234, 104, 132, 30, 6), GOLD); s(2, STAR(300, 70, 24, 10), GOLD);
+});
+
 /* ---------- New Year ---------- */
 CAT = 'newyear';
 const PURPLE = '#8447b8', TEAL = '#22b3b0';
@@ -586,6 +648,65 @@ pic('tower', 'Clock tower', 3, ['Draw the tall tower', 'Put on the pointed roof'
   s(5, 'M300 330L300 284', 0, { open: 1 }); s(5, 'M300 330L282 300', 0, { open: 1 });
   s(6, 'M272 476L272 440A28 28 0 0 1 328 440L328 476Z', ICE); s(6, 'M266 580L266 536A34 34 0 0 1 334 536L334 580Z', BROWN);
   [[566, 330], [60, 300], [556, 40], [220, 60]].forEach(([x, y]) => s(10, C(x, y, 8), 0, { dot: 1 }));
+});
+
+pic('castle', 'Fireworks castle', 4, ['Draw the big castle wall', 'Draw the left tower', 'Draw the right tower', 'Put pointed roofs on the towers', 'Draw the tall middle tower', 'Give it a pointed roof', 'Fly three flags', 'Draw the gate', 'Add bars on the gate', 'Add the windows', 'Draw the grassy hill', 'Draw two big fireworks', 'Add a small firework', 'Tap the sparkles'], s => {
+  const cren = (x0, x1, yb, yt, n, d = 22) => { const w = (x1 - x0) / (2 * n - 1); let p = `M${x0} ${yb}`; for (let i = 0; i < 2 * n - 1; i++) { const y = i % 2 ? yt + d : yt; p += `L${N(x0 + w * i)} ${y}L${N(x0 + w * (i + 1))} ${y}` } return p + `L${x1} ${yb}Z` };
+  const cone = 'M145 168L207 276L83 276Z', flag = 'M145 118L187 132L145 146Z', win = 'M130 392L130 356A15 15 0 0 1 160 356L160 392Z', slit = R(204, 410, 26, 44, 13);
+  s(12, STAR(70, 96, 60, 23, 8), PINK); s(12, STAR(530, 80, 60, 23, 8), GOLD); s(13, STAR(400, 56, 30, 12, 6), BLUE);
+  s(11, 'M30 560Q300 500 570 560Q584 584 550 590L50 590Q16 584 30 560Z', GREEN);
+  s(5, R(250, 200, 100, 150), TAN); s(6, 'M300 88L368 206L232 206Z', BLUE);
+  s(7, 'M300 88L300 42', 0, { open: 1 }); s(7, 'M300 42L344 56L300 70Z', RED);
+  s(10, C(300, 262, 18), GOLD);
+  s(1, cren(170, 430, 550, 330, 6), TAN);
+  s(8, 'M262 550L262 474A38 38 0 0 1 338 474L338 550Z', BROWN); s(9, 'M300 438L300 548', 0, { open: 1 }); s(9, 'M264 494L336 494', 0, { open: 1 });
+  s(10, slit, BLACK); s(10, FLIP(slit), BLACK);
+  s(2, R(100, 270, 90, 280), TAN); s(3, R(410, 270, 90, 280), TAN);
+  s(4, cone, RED); s(4, FLIP(cone), RED);
+  s(7, 'M145 168L145 118', 0, { open: 1 }); s(7, FLIP('M145 168L145 118'), 0, { open: 1 }); s(7, flag, GOLD); s(7, FLIP(flag), GOLD);
+  s(10, win, BLACK); s(10, FLIP(win), BLACK);
+  [[220, 80], [36, 240], [566, 220], [300, 16], [562, 350]].forEach(([x, y]) => s(14, C(x, y, 8), 0, { dot: 1 }));
+});
+
+pic('singer', 'Pop star', 4, ['Draw the face', 'Draw the hair around the face', 'Add the fringe and a star clip', 'Tap the eyes, then draw a big smile', 'Draw the jacket', 'Put a star on it', 'Draw the arms', 'Add the hands', 'Draw the legs', 'Add the shoes', 'Stand up the microphone', 'Build the stage', 'Hang two spotlights', 'Shine the light beams', 'Tap the sparkles'], s => {
+  const beam = 'M62 42L108 42L250 520L92 520Z', lamp = R(48, 14, 74, 30, 8);
+  s(14, beam, GOLD); s(14, FLIP(beam), GOLD); s(13, lamp, BLACK); s(13, FLIP(lamp), BLACK);
+  s(12, R(60, 520, 480, 52, 10), PURPLE); [150, 300, 450].forEach(x => s(12, C(x, 546, 12), GOLD));
+  s(11, 'M150 520L150 334', 0, { open: 1 }); s(11, C(150, 312, 22), BLACK);
+  s(2, 'M300 100C210 100 180 170 190 250C196 300 220 330 250 340L350 340C380 330 404 300 410 250C420 170 390 100 300 100Z', PURPLE);
+  s(9, R(252, 430, 40, 84, 8), BLUE); s(9, R(308, 430, 40, 84, 8), BLUE);
+  s(10, R(234, 504, 62, 26, 12), RED); s(10, R(304, 504, 62, 26, 12), RED);
+  s(7, T(R(-18, -8, 36, 112, 16), { x: 242, y: 318, r: 50 }), TEAL); s(7, T(R(-18, -102, 36, 112, 16), { x: 360, y: 322, r: 50 }), TEAL);
+  s(8, C(160, 390, 20), SKIN); s(8, C(442, 252, 20), SKIN);
+  s(5, 'M250 298L350 298L372 432L228 432Z', TEAL);
+  s(6, STAR(300, 370, 28, 12), GOLD);
+  s(1, 'M300 130C240 130 214 170 214 214C214 268 252 300 300 300C348 300 386 268 386 214C386 170 360 130 300 130Z', SKIN);
+  s(4, C(244, 256, 13), PINK); s(4, C(356, 256, 13), PINK); s(4, 'M270 258Q300 294 330 258Z', RED);
+  s(4, C(268, 232, 11), 0, { dot: 1 }); s(4, C(332, 232, 11), 0, { dot: 1 });
+  s(3, 'M214 210C220 150 262 124 300 124C338 124 380 150 386 210C350 200 330 178 318 158C296 186 256 204 214 210Z', PURPLE);
+  s(3, STAR(366, 172, 19, 8), GOLD);
+  [[300, 40], [220, 70], [380, 70], [520, 300], [80, 440], [500, 470]].forEach(([x, y]) => s(15, C(x, y, 8), 0, { dot: 1 }));
+});
+
+pic('robot', 'Party robot', 4, ['Draw the square head', 'Add two ears and an antenna', 'Draw two round eyes, then tap inside', 'Draw the mouth and teeth', 'Draw the neck and the body', 'Add the chest panel', 'Draw a heart and a dial', 'Add three buttons', 'Draw two arms', 'Add round hands', 'Draw the legs', 'Draw the big feet', 'Give it a balloon', 'Give it a star wand', 'Tap the confetti'], s => {
+  const ear = R(188, 160, 26, 52, 8);
+  s(13, 'M104 158Q118 178 120 192', 0, { open: 1 }); s(13, E(100, 88, 58, 70), RED);
+  s(14, 'M440 420L508 334', 0, { open: 1 }); s(14, STAR(520, 312, 42, 18), GOLD);
+  s(2, ear, GOLD); s(2, FLIP(ear), GOLD);
+  s(5, R(280, 246, 40, 30), BLACK);
+  s(11, R(226, 448, 50, 84, 8), ICE); s(11, R(324, 448, 50, 84, 8), ICE);
+  s(12, R(204, 524, 92, 42, 16), RED); s(12, R(304, 524, 92, 42, 16), RED);
+  s(9, T(R(-20, -112, 40, 122, 16), { x: 198, y: 302, r: -40 }), ICE); s(9, R(408, 290, 44, 124, 16), ICE);
+  s(10, C(124, 210, 24), GOLD); s(10, C(430, 424, 24), GOLD);
+  s(5, R(190, 270, 220, 180, 20), BLUE);
+  s(6, R(226, 298, 148, 86, 10), WHITE);
+  s(7, T(HEART, { x: 264, y: 340, s: .8 }), PINK); s(7, C(336, 342, 24), GOLD); s(7, 'M336 342L352 324', 0, { open: 1 });
+  s(8, C(250, 416, 12), RED); s(8, C(300, 416, 12), GOLD); s(8, C(350, 416, 12), GREEN);
+  s(2, 'M300 122L300 80', 0, { open: 1 }); s(2, C(300, 64, 17), RED);
+  s(1, R(210, 120, 180, 130, 24), ICE);
+  s(3, C(260, 176, 25), WHITE); s(3, C(340, 176, 25), WHITE); s(3, C(260, 176, 9), 0, { dot: 1 }); s(3, C(340, 176, 9), 0, { dot: 1 });
+  s(4, R(256, 214, 88, 24, 8), WHITE); [278, 300, 322].forEach(x => s(4, `M${x} 216L${x} 236`, 0, { open: 1 }));
+  [[220, 60], [400, 50], [540, 180], [60, 320], [80, 480], [530, 500], [480, 100]].forEach(([x, y]) => s(15, C(x, y, 8), 0, { dot: 1 }));
 });
 
 
@@ -1131,7 +1252,7 @@ addEventListener('pagehide', () => { if (st && view === 'studio') saveNow() });
 document.addEventListener('visibilitychange', () => { if (document.hidden && st && view === 'studio') saveNow() });
 
 /* ---- First screen ---- */
-const cards = () => [1, 2, 3].forEach(v => {
+const cards = () => [1, 2, 3, 4].forEach(v => {
   $$('#cats button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === set.cat));
   $('#l' + v).innerHTML = PICS.filter(p => p.level === v && p.cat === set.cat).map((p, i) => `<button class="card" data-go="${p.id}" style="--r:${[-1.8, 1.4, -.8, 2, -1.2, 1][(i + v) % 6]}deg"><svg class="wire" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 34 100 2"/></svg><i style="--c:${BULBS[(i + v) % 5]}"></i><span class="peg"></span><span class="sheet"><svg viewBox="0 0 600 600" aria-hidden="true">${art(p)}</svg></span>${stars.includes(p.id) ? `<b><svg viewBox="0 0 40 40" role="img" aria-label="Traced"><path d="${STAR(20, 21, 18, 8)}" fill="#f7c33c" stroke="#22302b" stroke-width="2.500" stroke-linejoin="round"/></svg></b>` : ''}${p.name}</button>`).join('');
 });
