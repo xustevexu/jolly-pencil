@@ -863,7 +863,7 @@ const panel = () => {
   let h = phase === 'draw' ? `<div class="bar">${ph}<div class="tools">${tool('pencil', 'Pencil')}${tool('eraser', 'Eraser')}</div></div>` : ph;
   $('#studio').dataset.phase = phase; $('#studio').dataset.mode = mode;
   if (phase === 'draw') {
-    if (P && mode === 'trace') h += `<div class="step"><h2>${last ? 'All done! Press Color to color it in.' : P.steps[tr.step]}</h2>${last ? '' : '<div class="row"><button class="btn gold" data-act="show">Show me</button><button class="btn" data-act="forme">Do it for me</button></div>'}</div>`;
+    if (P && mode === 'trace') h += `<div class="step"><h2>${last ? 'All done! Color it in, or trace it again.' : P.steps[tr.step]}</h2>${last ? '<div class="row"><button class="btn gold" data-act="again">Trace it again</button></div>' : '<div class="row"><button class="btn gold" data-act="show">Show me</button><button class="btn" data-act="forme">Do it for me</button></div>'}</div>`;
     if (P && mode === 'copy') {
       const n = Math.min(tr.step, P.steps.length - 1);
       h += `<div class="step hasref"><svg class="ref" viewBox="0 0 600 600" role="img" aria-label="${P.name}, step ${n + 1}">${lines.filter(l => l.step <= n).map(l => { const c = l.step === n && !last ? '#d8322f' : '#2b2b33'; return l.dot ? `<circle cx="${l.x}" cy="${l.y}" r="${l.r}" fill="${c}"/>` : `<path d="${l.d}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>` }).join('')}</svg><h2>${last ? 'All done! Press Color.' : P.steps[n]}</h2>${last ? '' : '<div class="row"><button class="btn" data-act="peek">Peek</button><button class="btn" data-act="show">Show me</button></div><div class="row"><button class="btn red" data-act="next">I drew it!</button></div>'}</div>`;
@@ -943,6 +943,7 @@ const act = {
   aim: () => { aim = !aim; refresh() }, neat: () => { set.neat = !set.neat; keep(); refresh() }, stay: () => { set.stay = !set.stay; keep(); refresh() },
   mode: () => open(P, mode === 'trace' ? 'copy' : 'trace'),
   clear: () => { stopShow(); begin('ink', 'paint'); grow(0, 0, 1); grow(W, W, 1); X.ink.clearRect(0, 0, W, W); X.paint.clearRect(0, 0, W, W); if (tr) tr = { step: 0, cov: tr.cov.map(c => new Uint8Array(c.length)), done: tr.done.map(() => 0) }; finished = false; phase = 'draw'; commit(); refresh(); toast('Fresh paper! Press undo to go back.', 2200) },
+  again: () => { stopShow(); begin('ink'); grow(0, 0, 1); grow(W, W, 1); X.ink.clearRect(0, 0, W, W); tr = { step: 0, cov: tr.cov.map(c => new Uint8Array(c.length)), done: tr.done.map(() => 0) }; finished = false; phase = 'draw'; commit(); refresh(); toast('The dotted lines are back. Your colors stay.', 2200) },
   hang: async () => { if (st) saveNow(); const b = await flat(900), t = new Date(); await kv('put', { blob: await raw(b), name: P ? P.name : 'My drawing' }, 'art:' + String(t.getTime()).padStart(15, '0')); chime(); toast('It’s up on the fridge!') },
   sound: () => { set.sound = !set.sound; keep(); sound(); chime() },
   print: () => { $('#print').innerHTML = `<svg viewBox="0 0 600 600">${lines.map(l => l.dot ? `<circle cx="${l.x}" cy="${l.y}" r="${l.r}" fill="none" stroke="#999" stroke-width="2.500"/>` : `<path d="${l.d}" fill="none" stroke="#888" stroke-width="3.500" stroke-linecap="round" stroke-dasharray=".1 8"/>`).join('')}</svg>`; print() }
