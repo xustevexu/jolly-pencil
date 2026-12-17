@@ -656,7 +656,7 @@ const linesOf = p => {
     if (!h.open && runs.length > 1 && see[0] && see[n]) { const f = runs.shift(); runs[runs.length - 1].push(...f.slice(1)) }
     runs.forEach(r => { if (r.length > 3) { const a = r[0], z = r[r.length - 1]; if (a[0] + a[1] > z[0] + z[1] + 4) r.reverse(); out.push({ step: h.step, pts: r }) } });
   });
-  out.forEach(l => { l.len = l.dot ? 0 : (l.pts.length - 1) * STEP; l.tiny = !l.dot && l.len < 26; l.d = l.dot ? '' : 'M' + l.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + (l.closed ? 'Z' : '') });
+  out.forEach(l => { l.len = l.dot ? 0 : (l.pts.length - 1) * STEP; l.tiny = !l.dot && l.len < 40; l.d = l.dot ? '' : 'M' + l.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + (l.closed ? 'Z' : '') });
   return p.lines = out;
 };
 
